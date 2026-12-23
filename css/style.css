@@ -2173,6 +2173,13 @@ a.contact-line:hover {
     display: none;
 }
 
+.alert-detail {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    opacity: 0.8;
+}
+
 .form-status:empty {
     display: none;
 }

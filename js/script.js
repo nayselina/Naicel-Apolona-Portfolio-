@@ -521,7 +521,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify(data)
             })
-                .then(function (response) { return response.json(); })
+                .then(function (response) {
+                    return response.text().then(function (text) {
+                        var result;
+                        try { result = JSON.parse(text); } catch (e) { result = { success: false, message: 'HTTP ' + response.status }; }
+                        return result;
+                    });
+                })
                 .then(function (result) {
                     if (!result.success) throw new Error(result.message || 'Send failed');
                     var name = document.createElement('span');
@@ -529,8 +535,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     showStatus('success', 'Thank you, ' + name.innerHTML + '! Your message has been sent. I\'ll get back to you soon.');
                     contactForm.reset();
                 })
-                .catch(function () {
-                    showStatus('error', 'Sorry, your message could not be sent right now. Please try again, or email me directly.');
+                .catch(function (error) {
+                    console.error('Contact form:', error);
+                    var detail = document.createElement('span');
+                    detail.textContent = error && error.message ? error.message : String(error);
+                    showStatus('error', 'Sorry, your message could not be sent right now. Please try again, or email me directly.' +
+                        '<small class="alert-detail">Reason: ' + detail.innerHTML + '</small>');
                 })
                 .finally(function () {
                     sendBtn.disabled = false;
