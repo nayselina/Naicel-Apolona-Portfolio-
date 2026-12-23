@@ -22,8 +22,6 @@
     </div>
 </footer>
 
-<!-- Floating "back to top" button (appears after scrolling down) -->
-<a href="#top" class="to-top" id="toTop" aria-label="Back to top"><?php echo icon('arrow-up'); ?></a>
 
 <!-- Script: menu toggle, smooth scrolling, active link, carousel and animations -->
 <script src="js/script.js"></script>

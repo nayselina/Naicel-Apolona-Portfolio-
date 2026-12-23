@@ -156,7 +156,7 @@ function project_target($project)
             <!-- Left: greeting, name, role, buttons, numbers, socials -->
             <div class="hero-text">
                 <p class="status-pill"><span class="status-dot"></span><?php echo e($profile['status']); ?></p>
-                <p class="hello">Hi, I'm <span class="wave" aria-hidden="true">&#128075;</span></p>
+                <p class="hello">Hi, I'm</p>
                 <h1><?php echo e($profile['name']); ?></h1>
 
                 <!-- Typing effect: JS cycles through the words in data-words.
@@ -166,8 +166,8 @@ function project_target($project)
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn">View My Projects <?php echo icon('arrow-right'); ?></a>
-                    <a href="<?php echo e($profile['resume']); ?>" class="btn btn-outline" download="APOLONA_NAICEL_RESUME.pdf">Download Resume <?php echo icon('download'); ?></a>
+                    <a href="#projects" class="btn">View My Projects <?php echo icon('lu-arrow-right'); ?></a>
+                    <a href="<?php echo e($profile['resume']); ?>" class="btn btn-outline" download="APOLONA_NAICEL_RESUME.pdf">Download Resume <?php echo icon('lu-download'); ?></a>
                 </div>
 
                 <ul class="hero-stats">
@@ -178,9 +178,11 @@ function project_target($project)
 
                 <div class="hero-socials">
                     <span class="hero-socials-label">Find me on</span>
-                    <a href="<?php echo e($profile['github']); ?>" aria-label="GitHub" target="_blank" rel="noopener"><?php echo icon('github'); ?></a>
-                    <a href="<?php echo e($profile['linkedin']); ?>" aria-label="LinkedIn" target="_blank" rel="noopener"><?php echo icon('linkedin'); ?></a>
-                    <a href="<?php echo e($profile['email_link']); ?>" aria-label="Email" target="_blank" rel="noopener"><?php echo icon('mail'); ?></a>
+                    <a href="<?php echo e($profile['github']); ?>" aria-label="GitHub" target="_blank" rel="noopener"><?php echo icon('lu-github'); ?></a>
+                    <a href="<?php echo e($profile['linkedin']); ?>" aria-label="LinkedIn" target="_blank" rel="noopener"><?php echo icon('lu-linkedin'); ?></a>
+                    <a href="<?php echo e($profile['facebook']); ?>" aria-label="Facebook" target="_blank" rel="noopener"><?php echo icon('lu-facebook'); ?></a>
+                    <a href="<?php echo e($profile['instagram']); ?>" aria-label="Instagram" target="_blank" rel="noopener"><?php echo icon('lu-instagram'); ?></a>
+                    <a href="<?php echo e($profile['email_link']); ?>" aria-label="Email" target="_blank" rel="noopener"><?php echo icon('lu-mail'); ?></a>
                 </div>
             </div>
 
@@ -198,7 +200,7 @@ function project_target($project)
                         <small>Latest project<?php echo !empty($latest['online']) ? ' &middot; <em>Live</em>' : ''; ?></small>
                         <strong><?php echo e($latest['title']); ?></strong>
                     </span>
-                    <?php echo icon('arrow-up-right'); ?>
+                    <?php echo icon('lu-arrow-up-right'); ?>
                 </a>
             </div>
         </section>
@@ -453,6 +455,8 @@ function project_target($project)
                 <div class="socials">
                     <a href="<?php echo e($profile['github']); ?>" aria-label="GitHub" target="_blank" rel="noopener"><?php echo icon('lu-github'); ?></a>
                     <a href="<?php echo e($profile['linkedin']); ?>" aria-label="LinkedIn" target="_blank" rel="noopener"><?php echo icon('lu-linkedin'); ?></a>
+                    <a href="<?php echo e($profile['facebook']); ?>" aria-label="Facebook" target="_blank" rel="noopener"><?php echo icon('lu-facebook'); ?></a>
+                    <a href="<?php echo e($profile['instagram']); ?>" aria-label="Instagram" target="_blank" rel="noopener"><?php echo icon('lu-instagram'); ?></a>
                     <a href="<?php echo e($profile['email_link']); ?>" aria-label="Email" target="_blank" rel="noopener"><?php echo icon('lu-mail'); ?></a>
                 </div>
             </div>

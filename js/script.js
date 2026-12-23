@@ -64,7 +64,6 @@ document.addEventListener('DOMContentLoaded', function () {
     var sections = document.querySelectorAll('main section[id]');
     var navbar   = document.querySelector('.navbar');
     var progress = document.getElementById('scrollProgress');
-    var toTop    = document.getElementById('toTop');
 
     function onScroll() {
         var scrollY = window.scrollY;
@@ -85,13 +84,8 @@ document.addEventListener('DOMContentLoaded', function () {
         var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         progress.style.transform = 'scaleX(' + (maxScroll > 0 ? scrollY / maxScroll : 0) + ')';
 
-        // Navbar shadow + floating back-to-top button
+        // Navbar shadow
         navbar.classList.toggle('scrolled', scrollY > 20);
-        // Show it after the landing page, but hide it once the footer
-        // (which has its own "Back to top") comes into view
-        var footer = document.querySelector('.footer');
-        var footerVisible = footer && footer.getBoundingClientRect().top < window.innerHeight - 40;
-        toTop.classList.toggle('show', scrollY > 600 && !footerVisible);
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
