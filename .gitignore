@@ -1,0 +1,8 @@
+# Local-only folders
+backup/
+.snapshots/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
