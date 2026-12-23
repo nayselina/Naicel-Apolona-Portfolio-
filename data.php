@@ -20,6 +20,9 @@ $profile = [
     'roles'    => ['Frontend Developer', 'UI/UX Designer', 'Mobile App Developer', 'Dashboard Designer'],
     'phone'    => '09269832192',
     'email'    => 'apolona.naicel.p@gmail.com',
+    /* Web3Forms access key: forwards contact form messages to the email above.
+       (This key is meant to be public; it only allows sending to that email.) */
+    'web3forms_key' => 'bbd227d1-5b9e-4e82-8ae2-02051bee5d10',
     'location' => 'Brgy. Mataas na Pulo, Nasugbu, Batangas',
     'github'   => 'https://github.com/nayselina',
     'linkedin' => 'https://www.linkedin.com/in/naicel-apolona-867a0744b/',

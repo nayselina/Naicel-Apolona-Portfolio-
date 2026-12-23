@@ -430,4 +430,112 @@ document.addEventListener('DOMContentLoaded', function () {
             hero.style.setProperty('--my', 0);
         });
     }
+
+
+    /* ---------- 12. Contact form: send to Web3Forms (emails the message to me) ---------- */
+    var contactForm = document.querySelector('[data-web3forms]');
+
+    if (contactForm) {
+        var statusBox = contactForm.querySelector('.form-status');
+        var sendBtn   = contactForm.querySelector('button[type="submit"]');
+        var sendLabel = sendBtn.innerHTML;
+
+        // Same rules as the PHP validation in index.php
+        function checkField(name, value) {
+            if (name === 'name') {
+                if (!value) return 'Please enter your name.';
+                if (value.length < 2) return 'Name must be at least 2 characters.';
+            }
+            if (name === 'email') {
+                if (!value) return 'Please enter your email address.';
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Please enter a valid email address.';
+            }
+            if (name === 'subject' && !value) return 'Please enter a subject.';
+            if (name === 'message') {
+                if (!value) return 'Please write a message.';
+                if (value.length < 10) return 'Message must be at least 10 characters.';
+            }
+            return '';
+        }
+
+        function showFieldError(input, message) {
+            var group = input.closest('.form-group');
+            var small = group.querySelector('small.error');
+            input.classList.toggle('invalid', !!message);
+            if (message) {
+                if (!small) {
+                    small = document.createElement('small');
+                    small.className = 'error';
+                    group.appendChild(small);
+                }
+                small.textContent = message;
+            } else if (small) {
+                small.remove();
+            }
+        }
+
+        function showStatus(type, html) {
+            statusBox.innerHTML = html ? '<div class="alert alert-' + type + '">' + html + '</div>' : '';
+        }
+
+        // Clear a field's error as soon as it is fixed
+        contactForm.addEventListener('input', function (event) {
+            var input = event.target;
+            if (input.classList.contains('invalid')) {
+                showFieldError(input, checkField(input.name, input.value.trim()));
+            }
+        });
+
+        contactForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            // Remove messages left by the PHP version of the form
+            contactForm.querySelectorAll('.alert').forEach(function (el) {
+                if (!statusBox.contains(el)) el.remove();
+            });
+
+            var firstBad = null;
+            ['name', 'email', 'subject', 'message'].forEach(function (name) {
+                var input = contactForm.elements[name];
+                var message = checkField(name, input.value.trim());
+                showFieldError(input, message);
+                if (message && !firstBad) firstBad = input;
+            });
+
+            if (firstBad) {
+                showStatus('error', 'Please fix the errors below and try again.');
+                firstBad.focus();
+                return;
+            }
+
+            var data = {};
+            new FormData(contactForm).forEach(function (value, key) { data[key] = value; });
+            data.subject = 'Portfolio: ' + data.subject.trim();
+
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Sending...';
+            showStatus('', '');
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(data)
+            })
+                .then(function (response) { return response.json(); })
+                .then(function (result) {
+                    if (!result.success) throw new Error(result.message || 'Send failed');
+                    var name = document.createElement('span');
+                    name.textContent = data.name.trim();
+                    showStatus('success', 'Thank you, ' + name.innerHTML + '! Your message has been sent. I\'ll get back to you soon.');
+                    contactForm.reset();
+                })
+                .catch(function () {
+                    showStatus('error', 'Sorry, your message could not be sent right now. Please try again, or email me directly.');
+                })
+                .finally(function () {
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = sendLabel;
+                });
+        });
+    }
 });

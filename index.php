@@ -461,8 +461,15 @@ function project_target($project)
                 </div>
             </div>
 
-            <!-- Contact form (posts back to this page, then jumps to #contact) -->
-            <form class="contact-form" id="contact-form" action="index.php#contact" method="post" novalidate>
+            <!-- Contact form: js/script.js sends it to Web3Forms, which emails it to me.
+                 Without JavaScript it posts back to this page for validation only. -->
+            <form class="contact-form" id="contact-form" action="index.php#contact" method="post" novalidate data-web3forms>
+                <input type="hidden" name="access_key" value="<?php echo e($profile['web3forms_key']); ?>">
+                <input type="hidden" name="from_name" value="Portfolio Contact Form">
+                <!-- Spam trap: real visitors never see or tick this -->
+                <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="form-status" aria-live="polite"></div>
 
                 <?php if ($success): ?>
                     <div class="alert alert-success"><?php echo icon('lu-circle-check'); ?> <?php echo $success; /* already sanitized above */ ?></div>
